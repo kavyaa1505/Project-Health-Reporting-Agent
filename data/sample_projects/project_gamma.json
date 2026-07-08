@@ -1,0 +1,38 @@
+{
+  "project_id": "gamma",
+  "project_name": "ERP System Overhaul",
+  "start_date": "2025-10-01",
+  "end_date": "2026-09-30",
+  "budget_planned": 400000,
+  "budget_actual": 510000,
+  "milestones": [
+    {"name": "Requirements gathering", "due": "2025-11-30", "status": "completed"},
+    {"name": "Vendor selection", "due": "2025-12-31", "status": "completed"},
+    {"name": "System configuration & customisation", "due": "2026-03-31", "status": "overdue"},
+    {"name": "Data migration dry-run", "due": "2026-04-30", "status": "overdue"},
+    {"name": "User acceptance testing", "due": "2026-07-15", "status": "not_started"},
+    {"name": "Go-live", "due": "2026-09-01", "status": "not_started", "critical_path": true}
+  ],
+  "blockers": [
+    {
+      "description": "Vendor delivered incorrect data mapping templates — all migration scripts need rework",
+      "raised_date": "2026-04-01",
+      "resolved": false,
+      "critical_path": true
+    },
+    {
+      "description": "Key integration developer resigned; replacement hire still in notice period",
+      "raised_date": "2026-05-15",
+      "resolved": false,
+      "critical_path": false
+    },
+    {
+      "description": "Legacy system does not expose required API endpoints — workaround under evaluation",
+      "raised_date": "2026-03-20",
+      "resolved": false,
+      "critical_path": true
+    }
+  ],
+  "pm_notes": "This project is in serious trouble. We have three open blockers, two of which are on the critical path, and I am genuinely concerned we will not hit the September go-live. The budget overrun is significant — over 27% above plan — and the CFO has already flagged it for executive review. I am escalating to the steering committee this week. Team morale is low after the developer resignation. I need senior intervention immediately.",
+  "last_updated": "2026-07-01"
+}

@@ -1,0 +1,25 @@
+{
+  "project_id": "delta",
+  "project_name": "Customer Onboarding Automation",
+  "start_date": "2026-03-01",
+  "end_date": "2026-10-31",
+  "budget_planned": 180000,
+  "budget_actual": 198000,
+  "milestones": [
+    {"name": "Kick-off & requirements sign-off", "due": "2026-03-31", "status": "completed"},
+    {"name": "Integration prototype", "due": "2026-05-15", "status": "completed"},
+    {"name": "Workflow automation engine v1", "due": "2026-06-15", "status": "overdue"},
+    {"name": "QA & regression testing", "due": "2026-07-01", "status": "not_started"},
+    {"name": "Pilot launch with 3 clients", "due": "2026-09-15", "status": "not_started"}
+  ],
+  "blockers": [
+    {
+      "description": "Third-party API vendor has not provided updated authentication docs — integration stalled",
+      "raised_date": "2026-06-28",
+      "resolved": false,
+      "critical_path": false
+    }
+  ],
+  "pm_notes": "We're making progress but slower than planned. The workflow engine is behind because the vendor API docs are still outstanding and the team can't complete the integration without them. QA hasn't started yet which is a concern given the September pilot target. The team is still confident we can recover but we need the vendor to respond this week. Stakeholders are aware and watching closely.",
+  "last_updated": "2026-07-07"
+}

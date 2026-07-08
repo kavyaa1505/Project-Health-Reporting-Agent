@@ -1,0 +1,652 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Project Health Agent</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --navy: #0d1b40;
+    --navy-light: #162050;
+    --blue: #3b82f6;
+    --blue-dark: #2563eb;
+    --green: #22c55e;
+    --amber: #f59e0b;
+    --red: #ef4444;
+    --green-bg: #052e16;
+    --amber-bg: #1c1502;
+    --red-bg: #1c0202;
+    --surface: #111827;
+    --surface2: #1f2937;
+    --surface3: #374151;
+    --border: #374151;
+    --text: #f9fafb;
+    --text-muted: #9ca3af;
+    --text-dim: #6b7280;
+  }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background: var(--navy);
+    color: var(--text);
+    min-height: 100vh;
+  }
+
+  /* ── Header ── */
+  header {
+    background: linear-gradient(135deg, #0d1b40 0%, #162050 100%);
+    border-bottom: 1px solid rgba(59,130,246,0.3);
+    padding: 0 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 64px;
+    position: sticky; top: 0; z-index: 100;
+    backdrop-filter: blur(8px);
+  }
+  .logo { display: flex; align-items: center; gap: .75rem; }
+  .logo-icon {
+    width: 36px; height: 36px; border-radius: 8px;
+    background: linear-gradient(135deg, var(--blue) 0%, #7c3aed 100%);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px;
+  }
+  .logo-text { font-size: 1rem; font-weight: 700; color: var(--text); }
+  .logo-sub { font-size: .7rem; color: var(--text-muted); font-weight: 400; }
+  .health-pill {
+    display: flex; align-items: center; gap: .4rem;
+    background: rgba(34,197,94,.12); border: 1px solid rgba(34,197,94,.3);
+    padding: .3rem .75rem; border-radius: 20px; font-size: .75rem; color: var(--green);
+  }
+  .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--green);
+    animation: pulse 2s infinite; }
+  @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:.4} }
+
+  /* ── Layout ── */
+  main { max-width: 1200px; margin: 0 auto; padding: 2rem 1.5rem; display: grid;
+    grid-template-columns: 320px 1fr; gap: 1.5rem; }
+
+  /* ── Cards ── */
+  .card {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 14px; padding: 1.25rem;
+  }
+  .card-title {
+    font-size: .75rem; font-weight: 600; text-transform: uppercase;
+    letter-spacing: .08em; color: var(--text-muted); margin-bottom: 1rem;
+  }
+
+  /* ── Sidebar ── */
+  .sidebar { display: flex; flex-direction: column; gap: 1rem; }
+
+  .project-btn {
+    display: flex; align-items: center; justify-content: space-between;
+    width: 100%; padding: .75rem 1rem; border-radius: 10px;
+    background: var(--surface2); border: 1px solid var(--border);
+    color: var(--text); cursor: pointer; font-size: .875rem; font-family: inherit;
+    transition: all .2s; text-align: left;
+  }
+  .project-btn:hover { background: var(--surface3); border-color: var(--blue); transform: translateX(2px); }
+  .project-btn.active { background: rgba(59,130,246,.15); border-color: var(--blue); }
+
+  .btn {
+    width: 100%; padding: .75rem 1rem; border-radius: 10px; border: none;
+    font-family: inherit; font-size: .875rem; font-weight: 600; cursor: pointer;
+    transition: all .2s; display: flex; align-items: center; justify-content: center; gap: .5rem;
+  }
+  .btn-primary { background: var(--blue); color: white; }
+  .btn-primary:hover { background: var(--blue-dark); transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(59,130,246,.35); }
+  .btn-secondary { background: var(--surface2); color: var(--text); border: 1px solid var(--border); }
+  .btn-secondary:hover { background: var(--surface3); }
+  .btn-danger { background: rgba(239,68,68,.15); color: var(--red); border: 1px solid rgba(239,68,68,.3); }
+  .btn-danger:hover { background: rgba(239,68,68,.25); }
+  .btn:disabled { opacity: .5; cursor: not-allowed; transform: none !important; box-shadow: none !important; }
+
+  /* ── Status badge ── */
+  .rag-badge {
+    display: inline-flex; align-items: center; gap: .4rem;
+    padding: .35rem .9rem; border-radius: 20px; font-size: .875rem; font-weight: 700;
+    letter-spacing: .02em;
+  }
+  .rag-badge.GREEN { background: rgba(34,197,94,.15); color: var(--green); border: 1px solid rgba(34,197,94,.35); }
+  .rag-badge.AMBER { background: rgba(245,158,11,.15); color: var(--amber); border: 1px solid rgba(245,158,11,.35); }
+  .rag-badge.RED   { background: rgba(239,68,68,.15);  color: var(--red);   border: 1px solid rgba(239,68,68,.35); }
+
+  /* ── Result area ── */
+  .result-header {
+    display: flex; align-items: flex-start; justify-content: space-between;
+    margin-bottom: 1.5rem; flex-wrap: wrap; gap: 1rem;
+  }
+  .result-title { font-size: 1.4rem; font-weight: 700; color: var(--text); }
+  .result-id { font-size: .8rem; color: var(--text-dim); margin-top: .2rem; }
+  .score-ring {
+    position: relative; width: 80px; height: 80px;
+    display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+  }
+  .score-ring svg { position: absolute; top: 0; left: 0; transform: rotate(-90deg); }
+  .score-value { font-size: 1.2rem; font-weight: 700; }
+  .score-label { font-size: .6rem; color: var(--text-muted); margin-top: 2px; text-align: center; }
+
+  /* ── Dimension grid ── */
+  .dim-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: .75rem; margin-bottom: 1.25rem; }
+  .dim-card {
+    background: var(--surface2); border: 1px solid var(--border);
+    border-radius: 10px; padding: .75rem .5rem; text-align: center;
+  }
+  .dim-name { font-size: .65rem; text-transform: uppercase; letter-spacing: .06em; color: var(--text-muted); margin-bottom: .4rem; }
+  .dim-score { font-size: 1.1rem; font-weight: 700; }
+  .dim-bar { height: 3px; border-radius: 2px; margin-top: .4rem; background: var(--surface3); }
+  .dim-fill { height: 100%; border-radius: 2px; }
+  .score-green  { color: var(--green); }
+  .score-amber  { color: var(--amber); }
+  .score-red    { color: var(--red); }
+  .fill-green   { background: var(--green); }
+  .fill-amber   { background: var(--amber); }
+  .fill-red     { background: var(--red); }
+
+  /* ── Summary box ── */
+  .summary-box {
+    background: var(--surface2); border: 1px solid var(--border);
+    border-left: 3px solid var(--blue); border-radius: 10px;
+    padding: 1rem 1.1rem; font-size: .875rem; line-height: 1.65;
+    color: var(--text); margin-bottom: 1.25rem;
+  }
+  .summary-label { font-size: .7rem; font-weight: 600; text-transform: uppercase;
+    letter-spacing: .08em; color: var(--blue); margin-bottom: .5rem; }
+
+  /* ── Flags / gaps ── */
+  .chip-list { display: flex; flex-wrap: wrap; gap: .4rem; margin-bottom: 1rem; }
+  .chip {
+    display: inline-flex; align-items: center; gap: .3rem;
+    padding: .25rem .65rem; border-radius: 20px; font-size: .75rem; font-weight: 500;
+  }
+  .chip-flag { background: rgba(245,158,11,.12); color: var(--amber); border: 1px solid rgba(245,158,11,.25); }
+  .chip-gap  { background: rgba(168,85,247,.12);  color: #c084fc;    border: 1px solid rgba(168,85,247,.25); }
+  .chip-good { background: rgba(34,197,94,.12);   color: var(--green);border: 1px solid rgba(34,197,94,.25); }
+
+  /* ── Reports table ── */
+  .reports-table { width: 100%; border-collapse: collapse; font-size: .82rem; }
+  .reports-table th {
+    text-align: left; padding: .55rem .75rem; background: var(--surface2);
+    color: var(--text-muted); font-weight: 600; font-size: .7rem;
+    text-transform: uppercase; letter-spacing: .06em; border-bottom: 1px solid var(--border);
+  }
+  .reports-table td { padding: .6rem .75rem; border-bottom: 1px solid rgba(55,65,81,.5); }
+  .reports-table tr:hover td { background: rgba(59,130,246,.04); cursor: pointer; }
+
+  /* ── Portfolio overview ── */
+  .portfolio-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: .75rem; }
+  .portfolio-card {
+    border-radius: 12px; padding: 1rem;
+    border: 1px solid var(--border);
+    transition: all .2s; cursor: pointer;
+  }
+  .portfolio-card:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(0,0,0,.3); }
+  .portfolio-card.GREEN { background: var(--green-bg); border-color: rgba(34,197,94,.25); }
+  .portfolio-card.AMBER { background: var(--amber-bg); border-color: rgba(245,158,11,.25); }
+  .portfolio-card.RED   { background: var(--red-bg);   border-color: rgba(239,68,68,.25); }
+  .port-name { font-size: .85rem; font-weight: 600; margin-bottom: .4rem; }
+  .port-score { font-size: 1.6rem; font-weight: 800; }
+
+  /* ── Spinner ── */
+  .spinner { display: none; }
+  .spinner.active { display: inline-block; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .spin-icon { animation: spin .8s linear infinite; display: inline-block; }
+
+  /* ── Tabs ── */
+  .tabs { display: flex; gap: .25rem; margin-bottom: 1.25rem; background: var(--surface2);
+    padding: .25rem; border-radius: 10px; }
+  .tab {
+    padding: .45rem 1rem; border-radius: 8px; font-size: .8rem; font-weight: 600;
+    cursor: pointer; border: none; background: none; color: var(--text-muted);
+    font-family: inherit; transition: all .15s;
+  }
+  .tab.active { background: var(--surface); color: var(--text); }
+
+  /* ── Empty state ── */
+  .empty { text-align: center; padding: 3rem 2rem; color: var(--text-dim); }
+  .empty-icon { font-size: 2.5rem; margin-bottom: .75rem; opacity: .4; }
+
+  /* ── Toast ── */
+  #toast {
+    position: fixed; bottom: 1.5rem; right: 1.5rem;
+    background: var(--surface2); border: 1px solid var(--border);
+    padding: .75rem 1.25rem; border-radius: 10px; font-size: .875rem;
+    color: var(--text); box-shadow: 0 8px 24px rgba(0,0,0,.4);
+    transform: translateY(8px); opacity: 0; transition: all .3s;
+    pointer-events: none; z-index: 999;
+  }
+  #toast.show { transform: translateY(0); opacity: 1; }
+
+  .section-divider {
+    border: none; border-top: 1px solid var(--border); margin: 1.25rem 0;
+  }
+
+  @media (max-width: 900px) {
+    main { grid-template-columns: 1fr; }
+    .dim-grid { grid-template-columns: repeat(3, 1fr); }
+    .portfolio-grid { grid-template-columns: 1fr 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">
+    <div class="logo-icon">📊</div>
+    <div>
+      <div class="logo-text">Project Health Agent</div>
+      <div class="logo-sub">RAG-based automated assessment</div>
+    </div>
+  </div>
+  <div id="apiStatus" class="health-pill">
+    <div class="dot"></div> <span>Connecting…</span>
+  </div>
+</header>
+
+<main>
+  <!-- ── Sidebar ── -->
+  <aside class="sidebar">
+    <div class="card">
+      <div class="card-title">Sample Projects</div>
+      <div id="projectList" style="display:flex;flex-direction:column;gap:.5rem">
+        <div class="empty" style="padding:1rem"><div class="empty-icon">⟳</div>Loading…</div>
+      </div>
+    </div>
+
+    <button class="btn btn-primary" id="btnRunAll" onclick="runAll()">
+      <span id="runAllSpinner" class="spinner"><span class="spin-icon">⟳</span></span>
+      Run All Projects
+    </button>
+
+    <div class="card">
+      <div class="card-title">Monthly Synthesis</div>
+      <p style="font-size:.8rem;color:var(--text-muted);margin-bottom:.75rem">
+        Generate cross-project insights and build the PowerPoint deck from all saved reports.
+      </p>
+      <button class="btn btn-secondary" id="btnSynthesize" onclick="synthesize()">
+        <span id="synthSpinner" class="spinner"><span class="spin-icon">⟳</span></span>
+        Generate PPTX
+      </button>
+      <a id="pptxLink" href="/api/download/pptx" style="display:none">
+        <button class="btn btn-primary" style="margin-top:.5rem">⬇ Download PPTX</button>
+      </a>
+    </div>
+  </aside>
+
+  <!-- ── Main content ── -->
+  <section>
+    <!-- Tabs -->
+    <div class="tabs">
+      <button class="tab active" onclick="switchTab('analyze', this)">Analyze</button>
+      <button class="tab" onclick="switchTab('portfolio', this)">Portfolio</button>
+      <button class="tab" onclick="switchTab('reports', this)">Saved Reports</button>
+    </div>
+
+    <!-- Analyze tab -->
+    <div id="tab-analyze">
+      <div id="resultArea">
+        <div class="empty">
+          <div class="empty-icon">🎯</div>
+          <div style="font-size:1rem;font-weight:600;color:var(--text-muted);margin-bottom:.35rem">
+            Select a project and click Analyze
+          </div>
+          <div style="font-size:.8rem">
+            Or click <strong>Run All</strong> to assess the entire portfolio
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Portfolio tab -->
+    <div id="tab-portfolio" style="display:none">
+      <div class="card" style="margin-bottom:1rem">
+        <div class="card-title">Portfolio Distribution</div>
+        <div id="portfolioGrid" class="portfolio-grid">
+          <div class="empty" style="grid-column:1/-1;padding:1.5rem">
+            Run <strong>Run All Projects</strong> to see the portfolio overview
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Reports tab -->
+    <div id="tab-reports" style="display:none">
+      <div class="card">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:1rem">
+          <div class="card-title" style="margin:0">Saved Weekly Reports</div>
+          <button class="btn btn-secondary" style="width:auto;padding:.4rem .8rem;font-size:.75rem" onclick="loadReports()">↻ Refresh</button>
+        </div>
+        <div id="reportsTable">
+          <div class="empty"><div class="empty-icon">📋</div>No reports yet</div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div id="toast"></div>
+
+<script>
+let selectedProject = null;
+let allResults = [];
+
+// ── Init ──────────────────────────────────────────────────────────────────
+async function init() {
+  await checkHealth();
+  await loadProjects();
+  await loadReports();
+}
+
+async function checkHealth() {
+  try {
+    const r = await fetch('/api/health');
+    const data = await r.json();
+    const el = document.getElementById('apiStatus');
+    if (data.api_key_configured) {
+      el.innerHTML = `<div class="dot"></div> ${data.llm_provider} / ${data.llm_model}`;
+      el.style.color = 'var(--green)';
+    } else {
+      el.innerHTML = `<div class="dot" style="background:var(--red)"></div> No API key`;
+      el.style.background = 'rgba(239,68,68,.12)';
+      el.style.borderColor = 'rgba(239,68,68,.3)';
+      el.style.color = 'var(--red)';
+    }
+  } catch(e) {
+    console.error(e);
+  }
+}
+
+async function loadProjects() {
+  const r = await fetch('/api/projects');
+  const data = await r.json();
+  const list = document.getElementById('projectList');
+  list.innerHTML = '';
+
+  if (!data.projects.length) {
+    list.innerHTML = '<div class="empty">No sample projects found</div>';
+    return;
+  }
+
+  data.projects.forEach(p => {
+    const btn = document.createElement('button');
+    btn.className = 'project-btn';
+    btn.dataset.filename = p.filename;
+    btn.innerHTML = `
+      <div>
+        <div style="font-weight:600">${p.project_name || p.project_id}</div>
+        <div style="font-size:.72rem;color:var(--text-dim);margin-top:.15rem">
+          ${p.filename} · Updated ${p.last_updated || 'unknown'}
+        </div>
+      </div>
+      <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"
+        viewBox="0 0 24 24" style="opacity:.4"><path d="M9 18l6-6-6-6"/></svg>
+    `;
+    btn.onclick = () => selectProject(btn, p.filename);
+    list.appendChild(btn);
+  });
+
+  // Add analyze button
+  const analyzeBtn = document.createElement('button');
+  analyzeBtn.className = 'btn btn-primary';
+  analyzeBtn.id = 'btnAnalyze';
+  analyzeBtn.style.marginTop = '.25rem';
+  analyzeBtn.disabled = true;
+  analyzeBtn.innerHTML = `<span id="analyzeSpinner" class="spinner"><span class="spin-icon">⟳</span></span> Analyze Project`;
+  analyzeBtn.onclick = analyzeSelected;
+  list.appendChild(analyzeBtn);
+}
+
+function selectProject(btn, filename) {
+  document.querySelectorAll('.project-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  selectedProject = filename;
+  const analyzeBtn = document.getElementById('btnAnalyze');
+  if (analyzeBtn) { analyzeBtn.disabled = false; }
+  switchTab('analyze', document.querySelector('.tab.active') || document.querySelector('.tab'));
+}
+
+// ── Analyze single project ─────────────────────────────────────────────────
+async function analyzeSelected() {
+  if (!selectedProject) return;
+
+  const btn = document.getElementById('btnAnalyze');
+  const spinner = document.getElementById('analyzeSpinner');
+  btn.disabled = true;
+  spinner.classList.add('active');
+
+  try {
+    // Load project JSON
+    const pRes = await fetch(`/api/project/${selectedProject}`);
+    if (!pRes.ok) throw new Error('Failed to load project');
+    const projectData = await pRes.json();
+
+    toast('Analysing with LLM… this takes ~5s', 8000);
+
+    // Analyze
+    const aRes = await fetch('/api/analyze', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ project_data: projectData }),
+    });
+    if (!aRes.ok) {
+      const err = await aRes.json();
+      throw new Error(err.detail || 'Analysis failed');
+    }
+    const result = await aRes.json();
+    renderResult(result);
+    toast('Analysis complete ✓');
+    await loadReports();
+  } catch(e) {
+    toast('Error: ' + e.message, 5000, true);
+  } finally {
+    btn.disabled = false;
+    spinner.classList.remove('active');
+  }
+}
+
+// ── Run all ────────────────────────────────────────────────────────────────
+async function runAll() {
+  const btn = document.getElementById('btnRunAll');
+  const spinner = document.getElementById('runAllSpinner');
+  btn.disabled = true;
+  spinner.classList.add('active');
+  toast('Running all projects… (~30s)', 40000);
+
+  try {
+    const r = await fetch('/api/analyze-all', { method: 'POST' });
+    if (!r.ok) { const e = await r.json(); throw new Error(e.detail); }
+    const data = await r.json();
+    allResults = data.results.filter(r => !r.error);
+
+    renderPortfolio(allResults);
+    if (allResults.length > 0) renderResult(allResults[allResults.length - 1]);
+
+    toast(`All ${data.count} projects analysed ✓`);
+    await loadReports();
+  } catch(e) {
+    toast('Error: ' + e.message, 5000, true);
+  } finally {
+    btn.disabled = false;
+    spinner.classList.remove('active');
+  }
+}
+
+// ── Synthesize ─────────────────────────────────────────────────────────────
+async function synthesize() {
+  const btn = document.getElementById('btnSynthesize');
+  const spinner = document.getElementById('synthSpinner');
+  btn.disabled = true;
+  spinner.classList.add('active');
+  toast('Generating synthesis & PPTX… (~15s)', 30000);
+
+  try {
+    const r = await fetch('/api/synthesize', { method: 'POST' });
+    if (!r.ok) { const e = await r.json(); throw new Error(e.detail); }
+    const data = await r.json();
+    document.getElementById('pptxLink').style.display = 'block';
+    toast(`PPTX ready — ${data.period} · ${data.project_count} projects ✓`);
+  } catch(e) {
+    toast('Error: ' + e.message, 5000, true);
+  } finally {
+    btn.disabled = false;
+    spinner.classList.remove('active');
+  }
+}
+
+// ── Render result ─────────────────────────────────────────────────────────
+function renderResult(r) {
+  switchTab('analyze', document.querySelectorAll('.tab')[0]);
+
+  const score = r.overall_score ?? 0;
+  const pct = Math.round(score * 100);
+  const circumference = 2 * Math.PI * 28;
+  const dashOffset = circumference * (1 - score);
+
+  const colorMap = { GREEN: '#22c55e', AMBER: '#f59e0b', RED: '#ef4444' };
+  const ringColor = colorMap[r.rag_status] || '#6b7280';
+
+  const dimsHtml = Object.entries(r.dimension_scores || {}).map(([dim, val]) => {
+    const cls = val < 0.4 ? 'green' : val < 0.7 ? 'amber' : 'red';
+    return `
+      <div class="dim-card">
+        <div class="dim-name">${dim}</div>
+        <div class="dim-score score-${cls}">${val.toFixed(3)}</div>
+        <div class="dim-bar"><div class="dim-fill fill-${cls}" style="width:${Math.round(val*100)}%"></div></div>
+      </div>`;
+  }).join('');
+
+  const flagsHtml = (r.flags || []).map(f => {
+    const isGood = f.includes('positive') || f.includes('satisfaction');
+    return `<span class="chip ${isGood ? 'chip-good' : 'chip-flag'}">${f}</span>`;
+  }).join('');
+
+  const gapsHtml = (r.data_gaps || []).map(g =>
+    `<span class="chip chip-gap">⚠ ${g}</span>`
+  ).join('');
+
+  document.getElementById('resultArea').innerHTML = `
+    <div class="card">
+      <div class="result-header">
+        <div>
+          <div class="result-title">${r.project_name}</div>
+          <div class="result-id">ID: ${r.project_id} &nbsp;·&nbsp; Report: ${r.report_saved || 'saved'}</div>
+          <div style="margin-top:.75rem">
+            <span class="rag-badge ${r.rag_status}">${r.rag_status}</span>
+          </div>
+        </div>
+        <div class="score-ring">
+          <svg width="80" height="80" viewBox="0 0 80 80">
+            <circle cx="40" cy="40" r="28" fill="none" stroke="var(--surface2)" stroke-width="8"/>
+            <circle cx="40" cy="40" r="28" fill="none" stroke="${ringColor}" stroke-width="8"
+              stroke-dasharray="${circumference}" stroke-dashoffset="${dashOffset}"
+              stroke-linecap="round" style="transition:stroke-dashoffset .8s ease"/>
+          </svg>
+          <div style="text-align:center">
+            <div class="score-value" style="color:${ringColor}">${score.toFixed(3)}</div>
+            <div class="score-label">SCORE</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="dim-grid">${dimsHtml}</div>
+
+      <div class="summary-box">
+        <div class="summary-label">Executive Summary</div>
+        ${r.reasoning || '<em style="color:var(--text-dim)">No summary available</em>'}
+      </div>
+
+      ${flagsHtml ? `<div style="margin-bottom:.5rem;font-size:.72rem;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--text-muted)">Flags</div>
+        <div class="chip-list">${flagsHtml}</div>` : ''}
+
+      ${gapsHtml ? `<hr class="section-divider"/>
+        <div style="margin-bottom:.5rem;font-size:.72rem;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--text-dim)">Data Gaps</div>
+        <div class="chip-list">${gapsHtml}</div>` : ''}
+    </div>`;
+}
+
+// ── Portfolio view ─────────────────────────────────────────────────────────
+function renderPortfolio(results) {
+  const grid = document.getElementById('portfolioGrid');
+  if (!results.length) return;
+  grid.innerHTML = results.map(r => `
+    <div class="portfolio-card ${r.rag_status}" onclick="renderResult(${JSON.stringify(r).replace(/"/g,'&quot;')})">
+      <div class="port-name">${r.project_name}</div>
+      <div class="port-score" style="color:${r.rag_status==='GREEN'?'var(--green)':r.rag_status==='AMBER'?'var(--amber)':'var(--red)'}">
+        ${r.overall_score?.toFixed(3)}
+      </div>
+      <div style="margin-top:.4rem"><span class="rag-badge ${r.rag_status}" style="font-size:.7rem;padding:.2rem .6rem">${r.rag_status}</span></div>
+    </div>
+  `).join('');
+}
+
+// ── Reports table ──────────────────────────────────────────────────────────
+async function loadReports() {
+  const r = await fetch('/api/reports');
+  const data = await r.json();
+  const el = document.getElementById('reportsTable');
+
+  if (!data.reports.length) {
+    el.innerHTML = '<div class="empty"><div class="empty-icon">📋</div>No saved reports yet — run an analysis first</div>';
+    return;
+  }
+
+  const colorMap = { GREEN: 'var(--green)', AMBER: 'var(--amber)', RED: 'var(--red)' };
+
+  el.innerHTML = `
+    <table class="reports-table">
+      <thead><tr>
+        <th>Project</th><th>Date</th><th>Status</th><th>Score</th>
+      </tr></thead>
+      <tbody>
+        ${data.reports.map(rep => `
+          <tr onclick="loadReport('${rep.filename}')">
+            <td><strong>${rep.project_name || rep.project_id}</strong><br>
+              <span style="font-size:.72rem;color:var(--text-dim)">${rep.filename}</span></td>
+            <td style="color:var(--text-muted)">${rep.report_date || '-'}</td>
+            <td><span class="rag-badge ${rep.rag_status}" style="font-size:.72rem">${rep.rag_status}</span></td>
+            <td style="font-weight:700;color:${colorMap[rep.rag_status]}">${rep.overall_score?.toFixed(3)}</td>
+          </tr>`).join('')}
+      </tbody>
+    </table>`;
+}
+
+async function loadReport(filename) {
+  const r = await fetch(`/api/report/${filename}`);
+  const data = await r.json();
+  renderResult({
+    ...data,
+    report_saved: filename,
+  });
+  switchTab('analyze', document.querySelectorAll('.tab')[0]);
+}
+
+// ── Tabs ───────────────────────────────────────────────────────────────────
+function switchTab(name, btn) {
+  document.querySelectorAll('[id^="tab-"]').forEach(t => t.style.display = 'none');
+  document.getElementById('tab-' + name).style.display = 'block';
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  if (btn) btn.classList.add('active');
+}
+
+// ── Toast ──────────────────────────────────────────────────────────────────
+let toastTimer;
+function toast(msg, duration = 3000, isError = false) {
+  const el = document.getElementById('toast');
+  el.textContent = msg;
+  el.style.borderColor = isError ? 'rgba(239,68,68,.5)' : 'var(--border)';
+  el.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => el.classList.remove('show'), duration);
+}
+
+init();
+</script>
+</body>
+</html>

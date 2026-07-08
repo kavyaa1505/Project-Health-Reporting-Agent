@@ -1,0 +1,24 @@
+{
+  "project_id": "alpha",
+  "project_name": "Client Portal Redesign",
+  "start_date": "2026-04-01",
+  "end_date": "2026-09-30",
+  "budget_planned": 150000,
+  "budget_actual": 162000,
+  "milestones": [
+    {"name": "Discovery complete", "due": "2026-04-30", "status": "completed"},
+    {"name": "Design sign-off", "due": "2026-05-31", "status": "completed"},
+    {"name": "Dev sprint 1", "due": "2026-06-30", "status": "at_risk"},
+    {"name": "UAT", "due": "2026-08-15", "status": "not_started"}
+  ],
+  "blockers": [
+    {
+      "description": "Client hasn't approved final designs",
+      "raised_date": "2026-06-10",
+      "resolved": false,
+      "critical_path": true
+    }
+  ],
+  "pm_notes": "Client is becoming harder to reach. Dev is blocked waiting on approvals. Team is frustrated.",
+  "last_updated": "2026-07-01"
+}

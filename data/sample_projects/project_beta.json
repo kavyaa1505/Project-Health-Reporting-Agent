@@ -1,0 +1,18 @@
+{
+  "project_id": "beta",
+  "project_name": "Internal Data Platform Migration",
+  "start_date": "2026-02-01",
+  "end_date": "2026-12-31",
+  "budget_planned": 220000,
+  "budget_actual": 224400,
+  "milestones": [
+    {"name": "Infrastructure provisioning", "due": "2026-03-31", "status": "completed"},
+    {"name": "Data pipeline v1 deployed", "due": "2026-05-30", "status": "completed"},
+    {"name": "Legacy system cutover - Phase 1", "due": "2026-07-31", "status": "in_progress"},
+    {"name": "Legacy system cutover - Phase 2", "due": "2026-09-30", "status": "not_started"},
+    {"name": "Full production go-live", "due": "2026-12-15", "status": "not_started"}
+  ],
+  "blockers": [],
+  "pm_notes": "Team is performing really well. All Phase 1 deliverables landed on time and under budget. Stakeholders are very happy with the pace of progress. Phase 2 planning is already underway and we have strong confidence in the timeline.",
+  "last_updated": "2026-07-08"
+}
