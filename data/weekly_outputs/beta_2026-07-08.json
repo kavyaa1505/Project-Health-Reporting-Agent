@@ -1,0 +1,29 @@
+{
+  "project_id": "beta",
+  "project_name": "Internal Data Platform Migration",
+  "report_date": "2026-07-08",
+  "rag_status": "GREEN",
+  "overall_score": 0.005,
+  "dimension_scores": {
+    "schedule": 0.0,
+    "budget": 0.02,
+    "milestones": 0.0,
+    "blockers": 0.0,
+    "sentiment": 0.0
+  },
+  "executive_summary": "The Internal Data Platform Migration project (ID: beta) is currently at a GREEN RAG status, indicating overall project health. However, despite this, the project is experiencing a budget overrun of 2.0% due to actual costs exceeding the planned budget by $4,400. To address this, I recommend that the project sponsor or steering committee review and approve a revised budget allocation to account for the overrun, ensuring that the project stays on track and within budget.",
+  "flags": [
+    "Budget overrun: 4,400 (2.0% over plan)",
+    "positive_momentum",
+    "stakeholder_satisfaction"
+  ],
+  "data_gaps": [],
+  "recommended_action": "To address this, I recommend that the project sponsor or steering committee review and approve a revised budget allocation to account for the overrun, ensuring that the project stays on track and within budget.",
+  "_meta": {
+    "budget_planned": 220000,
+    "budget_actual": 224400,
+    "milestone_count": 5,
+    "open_blocker_count": 0,
+    "last_updated": "2026-07-08"
+  }
+}

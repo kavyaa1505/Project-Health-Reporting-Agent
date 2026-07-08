@@ -1,0 +1,30 @@
+{
+  "project_id": "alpha",
+  "project_name": "Client Portal Redesign",
+  "report_date": "2026-07-08",
+  "rag_status": "RED",
+  "overall_score": 0.3567,
+  "dimension_scores": {
+    "schedule": 0.25,
+    "budget": 0.08,
+    "milestones": 0.3333,
+    "blockers": 0.8333,
+    "sentiment": 0.7
+  },
+  "executive_summary": "The Client Portal Redesign project (ID: alpha) is currently in a critical state, with an overall RAG status of RED and a composite score of 0.36. The top two drivers of this status are the critical-path blocker, where the client hasn't approved final designs, and the high level of team frustration, which is hindering progress. To address this, I recommend that the project sponsor or steering committee schedule an urgent meeting with the client to resolve the design approval issue this week, thereby unlocking the critical path and allowing the project to regain momentum.",
+  "flags": [
+    "Budget overrun: 12,000 (8.0% over plan)",
+    "Critical-path blocker: Client hasn't approved final designs",
+    "team_frustration",
+    "resource_risk"
+  ],
+  "data_gaps": [],
+  "recommended_action": "To address this, I recommend that the project sponsor or steering committee schedule an urgent meeting with the client to resolve the design approval issue this week, thereby unlocking the critical path and allowing the project to regain momentum.",
+  "_meta": {
+    "budget_planned": 150000,
+    "budget_actual": 162000,
+    "milestone_count": 4,
+    "open_blocker_count": 1,
+    "last_updated": "2026-07-01"
+  }
+}

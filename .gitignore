@@ -142,12 +142,9 @@ cython_debug/
 *.swo
 
 # Project logs and dynamic database / weekly results
-# We keep weekly_outputs folder itself via .gitkeep but ignore reports
-data/weekly_outputs/*.json
-!data/weekly_outputs/.gitkeep
+# We keep weekly_outputs folder tracked
 scheduler.log
 *.log
 
-# Keep outputs directory structure but ignore generated pptx files
-outputs/*.pptx
-!outputs/.gitkeep
+# Keep outputs directory structure
+

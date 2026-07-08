@@ -1,0 +1,33 @@
+{
+  "project_id": "delta",
+  "project_name": "Customer Onboarding Automation",
+  "report_date": "2026-07-08",
+  "rag_status": "AMBER",
+  "overall_score": 0.38,
+  "dimension_scores": {
+    "schedule": 0.4,
+    "budget": 0.1,
+    "milestones": 0.5,
+    "blockers": 0.5,
+    "sentiment": 0.6
+  },
+  "executive_summary": "The Customer Onboarding Automation project (ID: delta) is currently at an AMBER RAG status, with a composite score of 0.38. The top two drivers of this status are schedule slippage, with a score of 0.40, and sentiment, with a score of 0.60, indicating a high level of team frustration and client dissatisfaction. To address these issues, I recommend that the project sponsor or steering committee direct the project team to escalate the issue with the third-party API vendor and negotiate a revised timeline for providing updated authentication documentation, which is critical to completing the integration and meeting the project milestones.",
+  "flags": [
+    "Budget overrun: 18,000 (10.0% over plan)",
+    "Stalled milestone (no progress): QA & regression testing",
+    "Blocker unresolved >7 days (10d): Third-party API vendor has not provided updated authenticati",
+    "timeline_concern",
+    "resource_risk",
+    "client_dissatisfaction",
+    "team_frustration"
+  ],
+  "data_gaps": [],
+  "recommended_action": "To address these issues, I recommend that the project sponsor or steering committee direct the project team to escalate the issue with the third-party API vendor and negotiate a revised timeline for providing updated authentication documentation, which is critical to completing the integration and meeting the project milestones.",
+  "_meta": {
+    "budget_planned": 180000,
+    "budget_actual": 198000,
+    "milestone_count": 5,
+    "open_blocker_count": 1,
+    "last_updated": "2026-07-07"
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "project_id": "gamma",
+  "project_name": "ERP System Overhaul",
+  "report_date": "2026-07-08",
+  "rag_status": "RED",
+  "overall_score": 0.5138,
+  "dimension_scores": {
+    "schedule": 0.3333,
+    "budget": 0.275,
+    "milestones": 0.5,
+    "blockers": 1.0,
+    "sentiment": 0.95
+  },
+  "executive_summary": "The ERP System Overhaul project (ID: gamma) is currently in a critical state, with an overall RAG status of RED and a composite score of 0.51. The top two drivers of this status are the significant budget overrun of 27.5% above plan and the presence of three critical-path blockers, including vendor-delivered incorrect data mapping templates and the legacy system's lack of required API endpoints. To address this crisis, I recommend that the project sponsor or steering committee convene an emergency meeting with the project team and key stakeholders to prioritize and expedite the resolution of the critical-path blockers, specifically by engaging the vendor to rectify the data mapping templates and exploring alternative API endpoints to bypass the legacy system's limitations.",
+  "flags": [
+    "Budget overrun: 110,000 (27.5% over plan)",
+    "Critical-path blocker: Vendor delivered incorrect data mapping templates \u2014 all migr",
+    "Long-standing blocker (54d): Key integration developer resigned; replacement hire still i",
+    "Critical-path blocker: Legacy system does not expose required API endpoints \u2014 worka",
+    "escalation_language",
+    "client_dissatisfaction",
+    "team_frustration",
+    "timeline_concern",
+    "budget_concern",
+    "executive_escalation",
+    "resource_risk"
+  ],
+  "data_gaps": [],
+  "recommended_action": "To address this crisis, I recommend that the project sponsor or steering committee convene an emergency meeting with the project team and key stakeholders to prioritize and expedite the resolution of the critical-path blockers, specifically by engaging the vendor to rectify the data mapping templates and exploring alternative API endpoints to bypass the legacy system's limitations.",
+  "_meta": {
+    "budget_planned": 400000,
+    "budget_actual": 510000,
+    "milestone_count": 6,
+    "open_blocker_count": 3,
+    "last_updated": "2026-07-01"
+  }
+}
